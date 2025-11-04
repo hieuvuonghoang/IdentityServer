@@ -17,7 +17,24 @@ namespace ApiIdentityServer.Infrastructure.Configs
                     ClientName = "Client Credentials Client",
                     AllowedGrantTypes = GrantTypes.ClientCredentials,
                     ClientSecrets = { new Secret("secret".Sha256()) },
-                    AllowedScopes = { "myApi.read" }
+                    AllowedScopes = { "myApi.read", "openid", "profile" }
+                },
+                new Client
+                {
+                    ClientId = "cwm.client.password",
+                    ClientName = "Resource Owner Password Client",
+                    AllowedGrantTypes = GrantTypes.ResourceOwnerPassword,
+                    ClientSecrets = { new Secret("secret".Sha256()) },
+                    AllowedScopes = { "myApi.read", "openid", "profile" }
+                },
+                new Client
+                {
+                    ClientId = "cwm.client.code",
+                    ClientName = "Authorization Code Client",
+                    AllowedGrantTypes = GrantTypes.Code,
+                    ClientSecrets = { new Secret("secret".Sha256()) },
+                    AllowedScopes = { "myApi.read", "openid", "profile" },
+                    RedirectUris = { "https://localhost:3000/signin-oidc" },
                 },
             };
         public static IEnumerable<ApiResource> ApiResources =>

@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.AspNetCore.Http;
 
 namespace WebApi
 {
@@ -74,7 +75,12 @@ namespace WebApi
 
             //Enable AutoWrapper.Core
             //More info see: https://github.com/proudmonkey/AutoWrapper
-            app.UseApiResponseAndExceptionWrapper(new AutoWrapperOptions { IsDebug = true, UseApiProblemDetailsException = true });
+            app.UseApiResponseAndExceptionWrapper(new AutoWrapperOptions { 
+                IsDebug = true, 
+                UseApiProblemDetailsException = true,
+                IsApiOnly = false,
+                WrapWhenApiPathStartsWith = "/api",
+            });
 
             //Enable AspNetCoreRateLimit
             app.UseIpRateLimiting();
@@ -92,6 +98,10 @@ namespace WebApi
 
             app.UseEndpoints(endpoints =>
             {
+                endpoints.MapGet("/", async context =>
+                {
+                    await context.Response.WriteAsync("Hello world!");
+                });
                 endpoints.MapControllers();
             });
         }
