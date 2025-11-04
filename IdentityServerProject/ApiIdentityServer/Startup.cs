@@ -8,6 +8,7 @@ using HealthChecks.UI.Client;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -74,7 +75,12 @@ namespace ApiIdentityServer
 
             //Enable AutoWrapper.Core
             //More info see: https://github.com/proudmonkey/AutoWrapper
-            app.UseApiResponseAndExceptionWrapper(new AutoWrapperOptions { IsDebug = true, UseApiProblemDetailsException = true });
+            app.UseApiResponseAndExceptionWrapper(new AutoWrapperOptions { 
+                IsDebug = true, 
+                UseApiProblemDetailsException = true,
+                IsApiOnly = false,
+                WrapWhenApiPathStartsWith = "/api"
+            });
 
             //Enable AspNetCoreRateLimit
             app.UseIpRateLimiting();
@@ -86,14 +92,18 @@ namespace ApiIdentityServer
             //Enable CORS
             app.UseCors("AllowAll");
 
-            //Adds authenticaton middleware to the pipeline so authentication will be performed automatically on each request to host
-            app.UseAuthentication();
+            ////Adds authenticaton middleware to the pipeline so authentication will be performed automatically on each request to host
+            //app.UseAuthentication();
 
-            //Adds authorization middleware to the pipeline to make sure the Api endpoint cannot be accessed by anonymous clients
-            app.UseAuthorization();
+            ////Adds authorization middleware to the pipeline to make sure the Api endpoint cannot be accessed by anonymous clients
+            //app.UseAuthorization();
 
             app.UseEndpoints(endpoints =>
             {
+                endpoints.MapGet("/", async context =>
+                {
+                    await context.Response.WriteAsync("Hello world!");
+                });
                 endpoints.MapControllers();
             });
         }

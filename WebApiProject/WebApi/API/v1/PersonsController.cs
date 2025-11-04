@@ -1,10 +1,9 @@
-﻿using ApiIdentityServer.Contracts;
-using ApiIdentityServer.Data;
-using ApiIdentityServer.Data.Entity;
-using ApiIdentityServer.DTO.Request;
-using ApiIdentityServer.DTO.Response;
+﻿using WebApi.Contracts;
+using WebApi.Data;
+using WebApi.Data.Entity;
+using WebApi.DTO.Request;
+using WebApi.DTO.Response;
 using AutoMapper;
-using AutoWrapper.Extensions;
 using AutoWrapper.Wrappers;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
@@ -12,11 +11,13 @@ using System.Collections.Generic;
 using System.Text.Json;
 using System.Threading.Tasks;
 using static Microsoft.AspNetCore.Http.StatusCodes;
+using Microsoft.AspNetCore.Authorization;
 
-namespace ApiIdentityServer.API.v1
+namespace WebApi.API.v1
 {
     [Route("api/v1/[controller]")]
     [ApiController]
+    [Authorize]
     public class PersonsController : ControllerBase
     {
         private readonly ILogger<PersonsController> _logger;
