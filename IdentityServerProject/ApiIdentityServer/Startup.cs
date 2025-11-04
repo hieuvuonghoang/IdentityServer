@@ -81,6 +81,8 @@ namespace ApiIdentityServer
 
             app.UseRouting();
 
+            app.UseIdentityServer();
+
             //Enable CORS
             app.UseCors("AllowAll");
 
